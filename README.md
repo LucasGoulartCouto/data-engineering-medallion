@@ -1,6 +1,6 @@
 # 🏗️ Data Engineering Project — Medallion Architecture
 
-![CI](https://github.com/SEU_USUARIO/data-engineering-medallion/actions/workflows/ci.yml/badge.svg)
+![CI](https://github.com/LucasGoulartCouto/data-engineering-medallion/actions/workflows/ci.yml/badge.svg)
 ![License](https://img.shields.io/badge/license-MIT-blue.svg)
 ![Python](https://img.shields.io/badge/python-3.11+-blue.svg)
 ![Docker](https://img.shields.io/badge/docker-20.10+-blue.svg)
@@ -166,7 +166,7 @@ Docker 20.10+, Docker Compose 2.0+, 8GB RAM mínimo (16GB recomendado).
 ### Setup em 5 minutos
 
 ```bash
-git clone https://github.com/SEU_USUARIO/data-engineering-medallion.git
+git clone https://github.com/LucasGoulartCouto/data-engineering-medallion.git
 cd data-engineering-medallion
 make setup    # Configura ambiente
 make start    # Sobe todos os serviços
