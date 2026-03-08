@@ -1,0 +1,11 @@
+id,name,category,subcategory,price,cost,supplier,stock_quantity,is_available,created_at
+101,Smartphone Galaxy X,Electronics,Mobile Phones,149.99,90.0,TechSupply Inc,150,True,2023-01-10
+102,Wireless Headphones Pro,Electronics,Audio,149.99,75.0,AudioWorld,200,True,2023-02-15
+103,"4K Smart TV 55""",Electronics,Television,199.99,120.0,VisionTech,75,True,2023-03-20
+104,Gaming Laptop Ultra,Computers,Laptops,149.99,95.0,CompuStore,50,True,2023-04-12
+105,Smartwatch Fitness+,Wearables,Smart Watches,299.99,150.0,WearTech,180,True,2023-05-08
+106,Bluetooth Speaker XL,Electronics,Audio,89.99,45.0,AudioWorld,220,True,2023-06-14
+107,Digital Camera Pro 4K,Electronics,Cameras,899.99,500.0,PhotoSupply,30,False,2023-07-22
+108,"Tablet Max 10.5""",Electronics,Tablets,449.99,250.0,TechSupply Inc,100,True,2023-08-30
+109,Mechanical Keyboard RGB,Computers,Peripherals,129.99,60.0,GamerGear,160,True,2023-09-18
+110,Wireless Mouse Precision,Computers,Peripherals,49.99,20.0,GamerGear,300,True,2023-10-05

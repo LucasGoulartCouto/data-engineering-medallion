@@ -1,0 +1,86 @@
+name: 'medallion_dw'
+version: '1.0.0'
+config-version: 2
+
+# Configuração do profile DBT
+profile: 'medallion_dw'
+
+# Diretórios do projeto
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+# Diretórios de saída
+target-path: "target"
+clean-targets:
+  - "target"
+  - "dbt_packages"
+  - "logs"
+
+# Configurações de modelos
+models:
+  medallion_dw:
+    # Configuração para camada Bronze
+    bronze:
+      +materialized: table
+      +schema: bronze
+      +tags: ["bronze", "raw"]
+
+    # Configuração para camada Silver
+    silver:
+      +materialized: incremental
+      +schema: silver
+      +tags: ["silver", "cleaned"]
+      +on_schema_change: "append_new_columns"
+
+    # Configuração para camada Gold
+    gold:
+      +materialized: incremental
+      +schema: gold
+      +tags: ["gold", "aggregated"]
+      +on_schema_change: "append_new_columns"
+
+# Configurações de seeds
+seeds:
+  medallion_dw:
+    +schema: bronze
+    +quote_columns: false
+
+# Configurações de snapshots
+snapshots:
+  medallion_dw:
+    +target_schema: gold
+    +strategy: timestamp
+    +unique_key: id
+
+# Variáveis do projeto
+vars:
+  # Data de referência para testes
+  test_date: '2024-01-01'
+
+  # Configurações de retenção
+  bronze_retention_days: 90
+  silver_retention_days: 365
+  gold_retention_days: 1095
+
+# Configurações de documentação
+docs-paths: ["docs"]
+
+# Flags de comportamento
+require-dbt-version: [">=1.7.0", "<2.0.0"]
+
+# Hooks - executados antes/depois de cada execução
+on-run-start:
+  - "{{ log('Iniciando execução DBT em ' ~ target.name, info=True) }}"
+
+on-run-end:
+  - "{{ log('Execucao DBT finalizada com sucesso!', info=True) }}"
+  - "{{ create_post_dbt_indexes() }}"
+
+# Configurações de testes
+tests:
+  medallion_dw:
+    +severity: warn  # warn ou error

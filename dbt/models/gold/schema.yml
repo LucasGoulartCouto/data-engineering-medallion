@@ -1,0 +1,144 @@
+version: 2
+
+models:
+  - name: gold_sales_summary
+    description: "Sumario de vendas agregado por dia, produto e status. Consolida metricas de receita, lucro, margem e volume de vendas prontas para consumo em dashboards e relatórios de negocio."
+    meta:
+      owner: "Data Engineering"
+      layer: "gold"
+      update_frequency: "Daily"
+      source_models: "silver_sales, silver_products"
+      business_domain: "Sales"
+    columns:
+      - name: date
+        description: "Data da venda"
+        tests:
+          - not_null
+      - name: product_id
+        description: "ID do produto"
+        tests:
+          - not_null
+      - name: product_name
+        description: "Nome do produto"
+      - name: product_category
+        description: "Categoria do produto"
+      - name: status
+        description: "Status da venda"
+      - name: total_orders
+        description: "Total de pedidos"
+        tests:
+          - dbt_utils.accepted_range:
+              min_value: 0
+              inclusive: true
+      - name: unique_customers
+        description: "Numero de clientes unicos"
+      - name: total_quantity_sold
+        description: "Quantidade total vendida"
+      - name: total_revenue
+        description: "Receita total"
+        tests:
+          - dbt_utils.accepted_range:
+              min_value: 0
+              inclusive: true
+      - name: avg_order_value
+        description: "Valor medio do pedido"
+      - name: total_cost
+        description: "Custo total"
+      - name: total_profit
+        description: "Lucro total"
+      - name: profit_margin_percentage
+        description: "Margem de lucro percentual ((revenue-cost)/cost * 100)"
+
+  - name: gold_customer_metrics
+    description: "Metricas agregadas de clientes incluindo analise RFM (Recency, Frequency, Monetary), Customer Lifetime Value (CLV) e segmentacao em High/Medium/Low Value. Base para estrategias de retencao e campanhas."
+    meta:
+      owner: "Data Engineering"
+      layer: "gold"
+      update_frequency: "Daily"
+      source_models: "silver_sales, silver_customers"
+      business_domain: "Customers"
+    columns:
+      - name: customer_id
+        description: "ID unico do cliente"
+        tests:
+          - unique
+          - not_null
+      - name: customer_name
+        description: "Nome do cliente"
+      - name: customer_email
+        description: "Email do cliente"
+      - name: country
+        description: "Pais do cliente"
+      - name: total_orders
+        description: "Total de pedidos do cliente"
+      - name: total_spent
+        description: "Total gasto pelo cliente"
+      - name: avg_order_value
+        description: "Valor medio dos pedidos"
+      - name: first_purchase_date
+        description: "Data da primeira compra"
+      - name: last_purchase_date
+        description: "Data da ultima compra"
+      - name: days_since_last_purchase
+        description: "Dias desde a ultima compra (Recency no modelo RFM)"
+      - name: unique_products_purchased
+        description: "Numero de produtos unicos comprados"
+      - name: customer_segment
+        description: "Segmento do cliente: High Value (>=1000), Medium Value (>=500), Low Value (<500)"
+        tests:
+          - accepted_values:
+              values: ['High Value', 'Medium Value', 'Low Value']
+      - name: customer_status
+        description: "Status do cliente: Active (<=30d), At Risk (<=90d), Churned (>90d)"
+        tests:
+          - accepted_values:
+              values: ['Active', 'At Risk', 'Churned']
+      - name: clv_per_order
+        description: "Customer Lifetime Value por pedido (total_spent / total_orders)"
+
+  - name: gold_product_performance
+    description: "Performance e analise de produtos com metricas de vendas, rentabilidade, giro de estoque e segmentacao (Best Seller / Good Performer / Low Performer / No Sales). Base para decisoes de compra e pricing."
+    meta:
+      owner: "Data Engineering"
+      layer: "gold"
+      update_frequency: "Daily"
+      source_models: "silver_sales, silver_products"
+      business_domain: "Products"
+    columns:
+      - name: product_id
+        description: "ID unico do produto"
+        tests:
+          - unique
+          - not_null
+      - name: product_name
+        description: "Nome do produto"
+      - name: category
+        description: "Categoria principal"
+      - name: subcategory
+        description: "Subcategoria"
+      - name: price
+        description: "Preco de venda"
+      - name: cost
+        description: "Custo do produto"
+      - name: total_orders
+        description: "Total de pedidos do produto"
+      - name: total_quantity_sold
+        description: "Quantidade total vendida"
+      - name: total_revenue
+        description: "Receita total gerada"
+      - name: total_profit
+        description: "Lucro total"
+      - name: stock_quantity
+        description: "Quantidade em estoque"
+      - name: product_segment
+        description: "Segmento: Best Seller (>=5000), Good Performer (>=2000), Low Performer (>0), No Sales (0)"
+        tests:
+          - accepted_values:
+              values: ['Best Seller', 'Good Performer', 'Low Performer', 'No Sales']
+      - name: stock_status
+        description: "Status do estoque: Out of Stock (0), Low Stock (<=50), Normal Stock (<=150), High Stock (>150)"
+        tests:
+          - accepted_values:
+              values: ['Out of Stock', 'Low Stock', 'Normal Stock', 'High Stock']
+      - name: stock_turnover_ratio
+        description: "Razao de giro de estoque (stock_quantity / total_quantity_sold)"

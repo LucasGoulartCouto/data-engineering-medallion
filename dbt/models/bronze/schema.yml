@@ -1,0 +1,110 @@
+version: 2
+
+sources:
+  - name: bronze
+    description: "Tabelas raw ingeridas pelo Airbyte"
+    schema: bronze
+    freshness:
+      warn_after: {count: 12, period: hour}
+      error_after: {count: 24, period: hour}
+    loaded_at_field: _airbyte_emitted_at
+    tables:
+      - name: raw_sales
+        description: "Dados brutos de vendas em formato JSONB"
+      - name: raw_customers
+        description: "Dados brutos de clientes em formato JSONB"
+      - name: raw_products
+        description: "Dados brutos de produtos em formato JSONB"
+
+models:
+  - name: bronze_sales
+    description: "Vendas extraidas do formato JSONB para colunas estruturadas"
+    columns:
+      - name: id
+        description: "ID unico da venda"
+        tests:
+          - unique
+          - not_null
+      - name: date
+        description: "Data da venda"
+        tests:
+          - not_null
+      - name: product_id
+        description: "ID do produto vendido"
+        tests:
+          - not_null
+      - name: customer_id
+        description: "ID do cliente"
+        tests:
+          - not_null
+      - name: quantity
+        description: "Quantidade vendida"
+        tests:
+          - not_null
+      - name: amount
+        description: "Valor total da venda"
+        tests:
+          - not_null
+      - name: status
+        description: "Status da venda"
+        tests:
+          - accepted_values:
+              values: ['completed', 'pending', 'cancelled']
+
+  - name: bronze_customers
+    description: "Clientes extraidos do formato JSONB para colunas estruturadas"
+    columns:
+      - name: id
+        description: "ID unico do cliente"
+        tests:
+          - unique
+          - not_null
+      - name: name
+        description: "Nome completo do cliente"
+        tests:
+          - not_null
+      - name: email
+        description: "Email do cliente"
+        tests:
+          - not_null
+      - name: country
+        description: "Pais do cliente"
+      - name: city
+        description: "Cidade do cliente"
+      - name: created_at
+        description: "Data de cadastro"
+        tests:
+          - not_null
+      - name: is_active
+        description: "Status ativo/inativo"
+
+  - name: bronze_products
+    description: "Produtos extraidos do formato JSONB para colunas estruturadas"
+    columns:
+      - name: id
+        description: "ID unico do produto"
+        tests:
+          - unique
+          - not_null
+      - name: name
+        description: "Nome do produto"
+        tests:
+          - not_null
+      - name: category
+        description: "Categoria principal"
+      - name: subcategory
+        description: "Subcategoria"
+      - name: price
+        description: "Preco de venda"
+        tests:
+          - not_null
+      - name: cost
+        description: "Custo do produto"
+      - name: supplier
+        description: "Fornecedor"
+      - name: stock_quantity
+        description: "Quantidade em estoque"
+      - name: is_available
+        description: "Disponibilidade"
+      - name: created_at
+        description: "Data de cadastro do produto"

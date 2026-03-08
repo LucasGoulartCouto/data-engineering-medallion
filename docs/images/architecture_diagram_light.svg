@@ -1,0 +1,296 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+  <defs>
+    <!-- Gradients -->
+    <linearGradient id="bronzeGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#f59e0b"/>
+      <stop offset="100%" style="stop-color:#d97706"/>
+    </linearGradient>
+    <linearGradient id="silverGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#94a3b8"/>
+      <stop offset="100%" style="stop-color:#64748b"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#eab308"/>
+      <stop offset="100%" style="stop-color:#ca8a04"/>
+    </linearGradient>
+    <linearGradient id="minioGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#ef4444"/>
+      <stop offset="100%" style="stop-color:#dc2626"/>
+    </linearGradient>
+    <linearGradient id="airbyteGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#818cf8"/>
+      <stop offset="100%" style="stop-color:#6366f1"/>
+    </linearGradient>
+    <linearGradient id="dbtGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#fb923c"/>
+      <stop offset="100%" style="stop-color:#f97316"/>
+    </linearGradient>
+    <linearGradient id="airflowGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#38bdf8"/>
+      <stop offset="100%" style="stop-color:#0ea5e9"/>
+    </linearGradient>
+    <linearGradient id="monitorGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#34d399"/>
+      <stop offset="100%" style="stop-color:#10b981"/>
+    </linearGradient>
+    <linearGradient id="postgresGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#336791"/>
+      <stop offset="100%" style="stop-color:#4a82a8"/>
+    </linearGradient>
+
+    <!-- Arrow markers -->
+    <marker id="arrowGray" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto" markerUnits="strokeWidth">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#94a3b8"/>
+    </marker>
+    <marker id="arrowOrange" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto" markerUnits="strokeWidth">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#f97316"/>
+    </marker>
+    <marker id="arrowBlue" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto" markerUnits="strokeWidth">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#0ea5e9"/>
+    </marker>
+    <marker id="arrowGreen" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto" markerUnits="strokeWidth">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#10b981"/>
+    </marker>
+    <marker id="arrowGold" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto" markerUnits="strokeWidth">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#ca8a04"/>
+    </marker>
+
+    <!-- Shadow -->
+    <filter id="shadow">
+      <feDropShadow dx="0" dy="2" stdDeviation="5" flood-color="#000" flood-opacity="0.08"/>
+    </filter>
+    <filter id="shadowMd">
+      <feDropShadow dx="0" dy="3" stdDeviation="6" flood-color="#000" flood-opacity="0.1"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="900" fill="#f8fafc"/>
+
+  <!-- Subtle dot grid -->
+  <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+    <circle cx="12" cy="12" r="0.8" fill="#cbd5e1" opacity="0.5"/>
+  </pattern>
+  <rect width="1200" height="900" fill="url(#dots)"/>
+
+  <!-- Title -->
+  <text x="600" y="46" text-anchor="middle" fill="#0f172a" font-size="26" font-weight="700" letter-spacing="0.5">
+    Data Engineering Portfolio — Medallion Architecture
+  </text>
+  <text x="600" y="70" text-anchor="middle" fill="#64748b" font-size="13" letter-spacing="1.5">
+    PostgreSQL · DBT · Airflow · Airbyte · MinIO · Power BI · Prometheus · Grafana
+  </text>
+
+  <!-- Decorative line under title -->
+  <line x1="380" y1="82" x2="820" y2="82" stroke="#e2e8f0" stroke-width="1.5"/>
+  <line x1="520" y1="82" x2="680" y2="82" stroke="url(#postgresGrad)" stroke-width="2.5"/>
+
+  <!-- ═══════════════════════════════════════ -->
+  <!-- ROW 1: SOURCES → MINIO → AIRBYTE      -->
+  <!-- ═══════════════════════════════════════ -->
+
+  <!-- Data Sources -->
+  <g filter="url(#shadow)">
+    <rect x="40" y="110" width="200" height="90" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+    <rect x="40" y="110" width="200" height="6" rx="3" fill="#94a3b8"/>
+    <text x="140" y="146" text-anchor="middle" fill="#64748b" font-size="10" font-weight="700" letter-spacing="1.5">DATA SOURCES</text>
+    <text x="140" y="168" text-anchor="middle" fill="#1e293b" font-size="14" font-weight="600">📄 CSV / JSON Files</text>
+    <text x="140" y="188" text-anchor="middle" fill="#94a3b8" font-size="11">Raw business data</text>
+  </g>
+
+  <!-- Arrow: Sources → MinIO -->
+  <line x1="240" y1="155" x2="298" y2="155" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#arrowGray)"/>
+
+  <!-- MinIO -->
+  <g filter="url(#shadow)">
+    <rect x="310" y="110" width="200" height="90" rx="12" fill="#ffffff" stroke="#fecaca" stroke-width="1.5"/>
+    <rect x="310" y="110" width="200" height="6" rx="3" fill="url(#minioGrad)"/>
+    <text x="410" y="146" text-anchor="middle" fill="#dc2626" font-size="10" font-weight="700" letter-spacing="1.5">DATA LAKE</text>
+    <text x="410" y="168" text-anchor="middle" fill="#1e293b" font-size="16" font-weight="700">MinIO (S3)</text>
+    <text x="410" y="188" text-anchor="middle" fill="#94a3b8" font-size="11">raw-data · processed-data</text>
+  </g>
+
+  <!-- Arrow: MinIO → Airbyte -->
+  <line x1="510" y1="155" x2="568" y2="155" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#arrowGray)"/>
+
+  <!-- Airbyte -->
+  <g filter="url(#shadow)">
+    <rect x="580" y="110" width="200" height="90" rx="12" fill="#ffffff" stroke="#c7d2fe" stroke-width="1.5"/>
+    <rect x="580" y="110" width="200" height="6" rx="3" fill="url(#airbyteGrad)"/>
+    <text x="680" y="146" text-anchor="middle" fill="#6366f1" font-size="10" font-weight="700" letter-spacing="1.5">INGESTION</text>
+    <text x="680" y="168" text-anchor="middle" fill="#1e293b" font-size="16" font-weight="700">Airbyte</text>
+    <text x="680" y="188" text-anchor="middle" fill="#94a3b8" font-size="11">Connectors · Full / Incremental</text>
+  </g>
+
+  <!-- ═══════════════════════════════════════ -->
+  <!-- ROW 2: POSTGRESQL WAREHOUSE            -->
+  <!-- ═══════════════════════════════════════ -->
+
+  <!-- Arrow: Airbyte → Bronze -->
+  <path d="M 680 200 L 680 235 L 220 235 L 220 268" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6,4" fill="none" marker-end="url(#arrowGray)"/>
+
+  <!-- PostgreSQL container -->
+  <g filter="url(#shadowMd)">
+    <rect x="40" y="270" width="920" height="210" rx="16" fill="#ffffff" stroke="#bfdbfe" stroke-width="2"/>
+    <!-- Header bar -->
+    <rect x="40" y="270" width="920" height="38" rx="16" fill="url(#postgresGrad)"/>
+    <rect x="40" y="292" width="920" height="16" fill="url(#postgresGrad)"/>
+    <text x="500" y="295" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700" letter-spacing="2">POSTGRESQL DATA WAREHOUSE</text>
+
+    <!-- Bronze -->
+    <g>
+      <rect x="70" y="320" width="260" height="140" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="0"/>
+      <rect x="70" y="320" width="260" height="5" rx="3" fill="url(#bronzeGrad)"/>
+      <text x="200" y="348" text-anchor="middle" fill="#92400e" font-size="12" font-weight="700" letter-spacing="1">🥉 BRONZE — RAW</text>
+      <text x="200" y="374" text-anchor="middle" fill="#44403c" font-size="12">raw_sales</text>
+      <text x="200" y="394" text-anchor="middle" fill="#44403c" font-size="12">raw_customers</text>
+      <text x="200" y="414" text-anchor="middle" fill="#44403c" font-size="12">raw_products</text>
+      <text x="200" y="446" text-anchor="middle" fill="#b45309" font-size="10" font-style="italic">JSONB format · Immutable</text>
+    </g>
+
+    <!-- Arrow: Bronze → Silver -->
+    <line x1="330" y1="390" x2="368" y2="390" stroke="#f97316" stroke-width="2.5" marker-end="url(#arrowOrange)"/>
+    <text x="349" y="382" text-anchor="middle" fill="#ea580c" font-size="9" font-weight="700">DBT</text>
+
+    <!-- Silver -->
+    <g>
+      <rect x="370" y="320" width="260" height="140" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+      <rect x="370" y="320" width="260" height="5" rx="3" fill="url(#silverGrad)"/>
+      <text x="500" y="348" text-anchor="middle" fill="#475569" font-size="12" font-weight="700" letter-spacing="1">🥈 SILVER — CLEANED</text>
+      <text x="500" y="374" text-anchor="middle" fill="#44403c" font-size="12">silver_sales</text>
+      <text x="500" y="394" text-anchor="middle" fill="#44403c" font-size="12">silver_customers</text>
+      <text x="500" y="414" text-anchor="middle" fill="#44403c" font-size="12">silver_products</text>
+      <text x="500" y="446" text-anchor="middle" fill="#64748b" font-size="10" font-style="italic">Dedup · Type cast · Validated</text>
+    </g>
+
+    <!-- Arrow: Silver → Gold -->
+    <line x1="630" y1="390" x2="668" y2="390" stroke="#f97316" stroke-width="2.5" marker-end="url(#arrowOrange)"/>
+    <text x="649" y="382" text-anchor="middle" fill="#ea580c" font-size="9" font-weight="700">DBT</text>
+
+    <!-- Gold -->
+    <g>
+      <rect x="670" y="320" width="260" height="140" rx="10" fill="#fefce8" stroke="#eab308" stroke-width="1.5"/>
+      <rect x="670" y="320" width="260" height="5" rx="3" fill="url(#goldGrad)"/>
+      <text x="800" y="348" text-anchor="middle" fill="#854d0e" font-size="12" font-weight="700" letter-spacing="1">🥇 GOLD — AGGREGATED</text>
+      <text x="800" y="374" text-anchor="middle" fill="#44403c" font-size="12">gold_sales_summary</text>
+      <text x="800" y="394" text-anchor="middle" fill="#44403c" font-size="12">gold_customer_metrics</text>
+      <text x="800" y="414" text-anchor="middle" fill="#44403c" font-size="12">gold_product_performance</text>
+      <text x="800" y="446" text-anchor="middle" fill="#a16207" font-size="10" font-style="italic">RFM · CLV · KPIs</text>
+    </g>
+  </g>
+
+  <!-- ═══════════════════════════════════════ -->
+  <!-- ROW 3: DBT + AIRFLOW                   -->
+  <!-- ═══════════════════════════════════════ -->
+
+  <!-- DBT -->
+  <g filter="url(#shadow)">
+    <rect x="200" y="530" width="240" height="100" rx="12" fill="#ffffff" stroke="#fdba74" stroke-width="1.5"/>
+    <rect x="200" y="530" width="240" height="6" rx="3" fill="url(#dbtGrad)"/>
+    <text x="320" y="563" text-anchor="middle" fill="#ea580c" font-size="10" font-weight="700" letter-spacing="1.5">TRANSFORMATION (ELT)</text>
+    <text x="320" y="588" text-anchor="middle" fill="#1e293b" font-size="16" font-weight="700">DBT</text>
+    <text x="320" y="612" text-anchor="middle" fill="#94a3b8" font-size="11">Models · Tests · Docs · Macros</text>
+  </g>
+
+  <!-- Arrow: DBT → PostgreSQL -->
+  <path d="M 320 530 L 320 510 L 500 510 L 500 480" stroke="#f97316" stroke-width="2" stroke-dasharray="6,4" fill="none" marker-end="url(#arrowOrange)"/>
+
+  <!-- Airflow -->
+  <g filter="url(#shadow)">
+    <rect x="520" y="530" width="240" height="100" rx="12" fill="#ffffff" stroke="#7dd3fc" stroke-width="1.5"/>
+    <rect x="520" y="530" width="240" height="6" rx="3" fill="url(#airflowGrad)"/>
+    <text x="640" y="563" text-anchor="middle" fill="#0284c7" font-size="10" font-weight="700" letter-spacing="1.5">ORCHESTRATION</text>
+    <text x="640" y="588" text-anchor="middle" fill="#1e293b" font-size="16" font-weight="700">Apache Airflow</text>
+    <text x="640" y="612" text-anchor="middle" fill="#94a3b8" font-size="11">DAGs · Schedule · Monitoring</text>
+  </g>
+
+  <!-- Arrow: Airflow → DBT -->
+  <line x1="520" y1="580" x2="448" y2="580" stroke="#0ea5e9" stroke-width="2" marker-end="url(#arrowBlue)"/>
+  <text x="484" y="572" text-anchor="middle" fill="#0284c7" font-size="9" font-weight="700">triggers</text>
+
+  <!-- Arrow: Airflow → Airbyte -->
+  <path d="M 700 530 L 700 510 L 830 510 L 830 200 L 780 200" stroke="#0ea5e9" stroke-width="2" stroke-dasharray="6,4" fill="none" marker-end="url(#arrowBlue)"/>
+  <text x="842" y="360" fill="#0284c7" font-size="9" font-weight="700" transform="rotate(-90 842 360)">triggers sync</text>
+
+  <!-- ═══════════════════════════════════════ -->
+  <!-- ROW 4: POWER BI + MONITORING + DOCKER  -->
+  <!-- ═══════════════════════════════════════ -->
+
+  <!-- Arrow: Gold → Power BI -->
+  <path d="M 800 480 L 800 510 L 250 510 L 250 680 L 148 680 L 148 698" stroke="#ca8a04" stroke-width="2" stroke-dasharray="6,4" fill="none" marker-end="url(#arrowGold)"/>
+
+  <!-- Power BI -->
+  <g filter="url(#shadow)">
+    <rect x="40" y="698" width="220" height="115" rx="12" fill="#ffffff" stroke="#fbbf24" stroke-width="2"/>
+    <rect x="40" y="698" width="220" height="6" rx="3" fill="#eab308"/>
+    <text x="150" y="732" text-anchor="middle" fill="#854d0e" font-size="10" font-weight="700" letter-spacing="1.5">DATA VISUALIZATION</text>
+    <text x="150" y="758" text-anchor="middle" fill="#1e293b" font-size="16" font-weight="700">📊 Power BI</text>
+    <text x="150" y="782" text-anchor="middle" fill="#64748b" font-size="11">Dashboards · KPIs</text>
+    <text x="150" y="800" text-anchor="middle" fill="#64748b" font-size="11">Reports · Self-Service BI</text>
+  </g>
+
+  <!-- Monitoring -->
+  <g filter="url(#shadow)">
+    <rect x="310" y="698" width="280" height="115" rx="12" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.5"/>
+    <rect x="310" y="698" width="280" height="6" rx="3" fill="url(#monitorGrad)"/>
+    <text x="450" y="732" text-anchor="middle" fill="#059669" font-size="10" font-weight="700" letter-spacing="1.5">OBSERVABILITY</text>
+    <text x="450" y="758" text-anchor="middle" fill="#1e293b" font-size="16" font-weight="700">Prometheus + Grafana</text>
+    <text x="450" y="782" text-anchor="middle" fill="#64748b" font-size="11">TPS · Connections · Cache Hit Rate</text>
+    <text x="450" y="800" text-anchor="middle" fill="#64748b" font-size="11">Checkpoints · Locks · Alerts</text>
+  </g>
+
+  <!-- Arrow: Monitoring → PostgreSQL -->
+  <path d="M 450 698 L 450 678 L 900 678 L 900 480" stroke="#10b981" stroke-width="2" stroke-dasharray="6,4" fill="none" marker-end="url(#arrowGreen)"/>
+  <text x="914" y="585" fill="#059669" font-size="9" font-weight="700" transform="rotate(-90 914 585)">monitors metrics</text>
+
+  <!-- Docker -->
+  <g filter="url(#shadow)">
+    <rect x="640" y="698" width="320" height="115" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+    <rect x="640" y="698" width="320" height="6" rx="3" fill="#94a3b8"/>
+    <text x="800" y="732" text-anchor="middle" fill="#64748b" font-size="10" font-weight="700" letter-spacing="1.5">INFRASTRUCTURE</text>
+    <text x="800" y="758" text-anchor="middle" fill="#1e293b" font-size="16" font-weight="700">🐳 Docker Compose</text>
+    <text x="800" y="782" text-anchor="middle" fill="#64748b" font-size="11">All services containerized</text>
+    <text x="800" y="800" text-anchor="middle" fill="#64748b" font-size="11">Local dev → Cloud ready</text>
+  </g>
+
+  <!-- ═══════════════════════════════════════ -->
+  <!-- RIGHT PANEL: DESIGN DECISIONS          -->
+  <!-- ═══════════════════════════════════════ -->
+  <g filter="url(#shadow)">
+    <rect x="990" y="110" width="180" height="360" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+    <rect x="990" y="110" width="180" height="38" rx="12" fill="#1e293b"/>
+    <rect x="990" y="134" width="180" height="14" fill="#1e293b"/>
+    <text x="1080" y="136" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="700" letter-spacing="2">DESIGN DECISIONS</text>
+
+    <g font-size="11" fill="#334155" text-anchor="middle">
+      <rect x="1005" y="160" width="150" height="30" rx="8" fill="#f1f5f9"/>
+      <text x="1080" y="180">ELT over ETL</text>
+
+      <rect x="1005" y="198" width="150" height="30" rx="8" fill="#f1f5f9"/>
+      <text x="1080" y="218">Medallion Arch.</text>
+
+      <rect x="1005" y="236" width="150" height="30" rx="8" fill="#f1f5f9"/>
+      <text x="1080" y="256">Idempotent Pipelines</text>
+
+      <rect x="1005" y="274" width="150" height="30" rx="8" fill="#f1f5f9"/>
+      <text x="1080" y="294">Data Quality Tests</text>
+
+      <rect x="1005" y="312" width="150" height="30" rx="8" fill="#f1f5f9"/>
+      <text x="1080" y="332">Schema Evolution</text>
+
+      <rect x="1005" y="350" width="150" height="30" rx="8" fill="#f1f5f9"/>
+      <text x="1080" y="370">Cloud-Ready Design</text>
+
+      <rect x="1005" y="388" width="150" height="30" rx="8" fill="#f1f5f9"/>
+      <text x="1080" y="408">S3-Compatible Lake</text>
+
+      <rect x="1005" y="426" width="150" height="30" rx="8" fill="#f1f5f9"/>
+      <text x="1080" y="446">Incremental Loads</text>
+    </g>
+  </g>
+
+  <!-- Footer -->
+  <text x="600" y="862" text-anchor="middle" fill="#94a3b8" font-size="11" letter-spacing="1">
+    qa_local_repositorio — Open Source Data Engineering Portfolio · Local Dev → Cloud Ready
+  </text>
+</svg>

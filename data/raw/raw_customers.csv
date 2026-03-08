@@ -1,0 +1,21 @@
+id,name,email,country,city,created_at,is_active
+1001,João Silva,joao.silva@email.com,Brazil,São Paulo,2023-01-15,true
+1002,Maria Santos,maria.santos@email.com,Brazil,Rio de Janeiro,2023-02-20,true
+1003,Pedro Oliveira,pedro.oliveira@email.com,Brazil,Belo Horizonte,2023-03-10,true
+1004,Ana Costa,ana.costa@email.com,Brazil,Brasília,2023-04-05,false
+1005,Carlos Souza,carlos.souza@email.com,Brazil,Curitiba,2023-05-12,true
+1006,Julia Almeida,julia.almeida@email.com,Brazil,Porto Alegre,2023-06-18,true
+1007,Rafael Lima,rafael.lima@email.com,Brazil,Salvador,2023-07-22,true
+1008,Camila Ferreira,camila.ferreira@email.com,Brazil,Fortaleza,2023-08-30,false
+1009,Lucas Rodrigues,lucas.rodrigues@email.com,Brazil,Recife,2023-09-14,true
+1010,Beatriz Martins,beatriz.martins@email.com,Brazil,Manaus,2023-10-08,true
+1011,Felipe Pereira,felipe.pereira@email.com,Portugal,Lisboa,2023-11-25,true
+1012,Larissa Gomes,larissa.gomes@email.com,Brazil,Belém,2023-12-03,true
+1013,Thiago Barbosa,thiago.barbosa@email.com,Brazil,Goiânia,2024-01-07,true
+1014,Amanda Ribeiro,amanda.ribeiro@email.com,Portugal,Porto,2024-01-20,false
+1015,Gabriel Castro,gabriel.castro@email.com,Brazil,Campinas,2024-02-02,true
+1016,Isabela Cardoso,isabela.cardoso@email.com,Brazil,São Luís,2024-02-15,true
+1017,Vinícius Araujo,vinicius.araujo@email.com,Brazil,Maceió,2024-02-28,true
+1018,Fernanda Dias,fernanda.dias@email.com,Brazil,Natal,2024-03-10,true
+1019,Rodrigo Mendes,rodrigo.mendes@email.com,Brazil,João Pessoa,2024-03-22,false
+1020,Patricia Rocha,patricia.rocha@email.com,Brazil,Aracaju,2024-04-05,true

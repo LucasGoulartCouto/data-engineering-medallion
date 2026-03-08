@@ -1,0 +1,22 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+scrape_configs:
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']
+
+  - job_name: 'postgres'
+    static_configs:
+      - targets: ['postgres-exporter:9187']
+
+  # Airflow nao expoe metricas HTTP nativas para Prometheus.
+  # Para habilitar metricas do Airflow, configure statsd_exporter como sidecar:
+  #   AIRFLOW__METRICS__STATSD_ON: 'true'
+  #   AIRFLOW__METRICS__STATSD_HOST: statsd-exporter
+  #   AIRFLOW__METRICS__STATSD_PORT: 8125
+  # e adicione o servico statsd-exporter no docker-compose.yml.
+  # - job_name: 'airflow'
+  #   static_configs:
+  #     - targets: ['statsd-exporter:9102']

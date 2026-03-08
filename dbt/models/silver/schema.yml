@@ -1,0 +1,149 @@
+version: 2
+
+models:
+  - name: silver_sales
+    description: "Vendas limpas e validadas da camada silver. Aplica type casting, deduplicacao por id, validacao de campos obrigatorios e calculo de preco unitario a partir dos dados brutos da camada bronze."
+    meta:
+      owner: "Data Engineering"
+      layer: "silver"
+      update_frequency: "Daily"
+      source_model: "bronze_sales"
+    columns:
+      - name: id
+        description: "ID unico da venda"
+        tests:
+          - unique
+          - not_null
+      - name: date
+        description: "Data da venda"
+        tests:
+          - not_null
+          - dbt_utils.not_null_proportion:
+              at_least: 0.99
+      - name: product_id
+        description: "ID do produto vendido"
+        tests:
+          - not_null
+          - relationships:
+              to: ref('silver_products')
+              field: id
+      - name: customer_id
+        description: "ID do cliente"
+        tests:
+          - not_null
+          - relationships:
+              to: ref('silver_customers')
+              field: id
+      - name: quantity
+        description: "Quantidade vendida"
+        tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              min_value: 1
+              inclusive: true
+      - name: amount
+        description: "Valor total da venda"
+        tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              min_value: 0.01
+              inclusive: true
+      - name: status
+        description: "Status da venda"
+        tests:
+          - accepted_values:
+              values: ['completed', 'pending', 'cancelled']
+      - name: unit_price
+        description: "Preco unitario calculado (amount / quantity)"
+      - name: is_valid_amount
+        description: "Flag de validacao do amount"
+      - name: is_valid_quantity
+        description: "Flag de validacao da quantity"
+
+  - name: silver_customers
+    description: "Clientes limpos e validados da camada silver. Aplica padronizacao de nomes, validacao de email via regex, deduplicacao por id e flags de qualidade de dados."
+    meta:
+      owner: "Data Engineering"
+      layer: "silver"
+      update_frequency: "Daily"
+      source_model: "bronze_customers"
+    columns:
+      - name: id
+        description: "ID unico do cliente"
+        tests:
+          - unique
+          - not_null
+      - name: name
+        description: "Nome do cliente"
+        tests:
+          - not_null
+      - name: email
+        description: "Email do cliente"
+        tests:
+          - not_null
+          - unique
+      - name: country
+        description: "Pais do cliente"
+      - name: city
+        description: "Cidade do cliente"
+      - name: created_at
+        description: "Data de cadastro"
+        tests:
+          - not_null
+      - name: is_active
+        description: "Status ativo/inativo"
+      - name: is_valid_email
+        description: "Flag de validacao do email"
+
+  - name: silver_products
+    description: "Produtos limpos e validados da camada silver. Calcula margem de lucro absoluta e percentual, valida preco e custo, e aplica deduplicacao por id."
+    meta:
+      owner: "Data Engineering"
+      layer: "silver"
+      update_frequency: "Daily"
+      source_model: "bronze_products"
+    columns:
+      - name: id
+        description: "ID unico do produto"
+        tests:
+          - unique
+          - not_null
+      - name: name
+        description: "Nome do produto"
+        tests:
+          - not_null
+      - name: category
+        description: "Categoria principal"
+      - name: subcategory
+        description: "Subcategoria"
+      - name: price
+        description: "Preco de venda"
+        tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              min_value: 0.01
+              inclusive: true
+      - name: cost
+        description: "Custo do produto"
+        tests:
+          - dbt_utils.accepted_range:
+              min_value: 0
+              inclusive: true
+      - name: profit_margin
+        description: "Margem de lucro absoluta (price - cost)"
+      - name: profit_margin_percentage
+        description: "Margem de lucro percentual ((price-cost)/cost * 100)"
+      - name: supplier
+        description: "Fornecedor"
+      - name: stock_quantity
+        description: "Quantidade em estoque"
+        tests:
+          - dbt_utils.accepted_range:
+              min_value: 0
+              inclusive: true
+      - name: is_available
+        description: "Disponibilidade"
+      - name: is_valid_price
+        description: "Flag de validacao do preco"
+      - name: is_valid_cost
+        description: "Flag de validacao do custo"

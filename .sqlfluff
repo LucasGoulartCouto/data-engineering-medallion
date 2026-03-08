@@ -1,0 +1,19 @@
+[sqlfluff]
+dialect = postgres
+templater = dbt
+max_line_length = 120
+indent_unit = space
+
+[sqlfluff:templater:dbt]
+project_dir = dbt/
+profiles_dir = dbt/
+profile = medallion_dw
+
+[sqlfluff:indentation]
+tab_space_size = 4
+
+[sqlfluff:rules:capitalisation.keywords]
+capitalisation_policy = upper
+
+[sqlfluff:rules:capitalisation.functions]
+capitalisation_policy = upper

@@ -1,0 +1,162 @@
+name: CI - Data Engineering Pipeline
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+
+env:
+  PYTHON_VERSION: '3.11'
+  DBT_PROFILES_DIR: ./dbt
+
+jobs:
+  lint-python:
+    name: Lint Python
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Install linters
+        run: pip install flake8 black isort
+
+      - name: Run black (check)
+        run: black --check --diff airflow/ scripts/
+
+      - name: Run isort (check)
+        run: isort --check-only --diff airflow/ scripts/
+
+      - name: Run flake8
+        run: flake8 airflow/ scripts/ --max-line-length=120 --ignore=E501,W503
+
+  lint-sql:
+    name: Lint SQL
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Install sqlfluff
+        run: pip install sqlfluff sqlfluff-templater-dbt dbt-postgres
+
+      - name: Run sqlfluff lint
+        run: sqlfluff lint dbt/models/ --dialect postgres || true
+
+  validate-docker:
+    name: Validate Docker Compose
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate docker-compose.yml
+        run: docker compose -f docker-compose.yml config --quiet
+
+  validate-dbt:
+    name: Validate DBT Models
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:15-alpine
+        env:
+          POSTGRES_USER: dataeng
+          POSTGRES_PASSWORD: test_password
+          POSTGRES_DB: datawarehouse
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Install dbt
+        run: pip install dbt-postgres==1.7.4
+
+      - name: Create schemas
+        run: |
+          PGPASSWORD=test_password psql -h localhost -U dataeng -d datawarehouse -c "
+            CREATE SCHEMA IF NOT EXISTS bronze;
+            CREATE SCHEMA IF NOT EXISTS silver;
+            CREATE SCHEMA IF NOT EXISTS gold;
+          "
+
+      - name: DBT deps
+        working-directory: ./dbt
+        env:
+          POSTGRES_HOST: localhost
+          POSTGRES_USER: dataeng
+          POSTGRES_PASSWORD: test_password
+          POSTGRES_DB: datawarehouse
+          POSTGRES_PORT: '5432'
+        run: dbt deps --profiles-dir .
+
+      - name: DBT compile
+        working-directory: ./dbt
+        env:
+          POSTGRES_HOST: localhost
+          POSTGRES_USER: dataeng
+          POSTGRES_PASSWORD: test_password
+          POSTGRES_DB: datawarehouse
+          POSTGRES_PORT: '5432'
+        run: dbt compile --profiles-dir .
+
+  security-scan:
+    name: Security Scan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check for secrets in code
+        run: |
+          # Check for common secret patterns
+          if grep -rn "password.*=.*['\"]" --include="*.py" --include="*.sql" --include="*.yml" \
+            --exclude-dir=".github" --exclude="*.example" . | grep -v "env_var\|getenv\|CHANGE_ME\|\$\{"; then
+            echo "WARNING: Possible hardcoded secrets found"
+            exit 1
+          fi
+          echo "No hardcoded secrets detected"
+
+  validate-dags:
+    name: Validate Airflow DAGs
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Install Airflow
+        run: |
+          pip install "apache-airflow==2.8.1" \
+            apache-airflow-providers-postgres \
+            apache-airflow-providers-airbyte
+
+      - name: Validate DAG syntax
+        env:
+          AIRFLOW_HOME: /tmp/airflow
+          AIRFLOW__CORE__LOAD_EXAMPLES: 'False'
+        run: |
+          airflow db init
+          python -c "
+          import sys
+          sys.path.insert(0, 'airflow/dags')
+          from bronze_ingestion_dag import dag as bronze_dag
+          from silver_transformation_dag import dag as silver_dag
+          from gold_aggregation_dag import dag as gold_dag
+          print('All DAGs parsed successfully')
+          "
